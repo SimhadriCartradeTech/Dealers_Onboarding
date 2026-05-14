@@ -13,8 +13,6 @@
 
 <div id="app">
 
-    <!-- LOGIN PAGE -->
-
     <div v-if="!isLoggedIn" class="login-box">
 
         <h2>Login</h2>
@@ -45,18 +43,14 @@
 
     </div>
 
-    <!-- DASHBOARD -->
-
     <div v-if="isLoggedIn">
 
         <h1>Dealer Dashboard</h1>
 
-        <!-- SEARCH -->
 
         <input
             v-model="search" placeholder="Search Dealer">
 
-        <!-- ADD BUTTON -->
 
         <button @click="openAddModal">
 
@@ -90,7 +84,6 @@
                 :key="dealer.id"
             >
 
-                <!-- CONTINUOUS SERIAL NUMBER -->
 
                 <td>
 
