@@ -6,8 +6,6 @@ createApp({
 
         return{
 
-            // LOGIN
-
             isLoggedIn:false,
 
             username:"",
@@ -16,13 +14,12 @@ createApp({
 
             generatedCaptcha:"",
 
-            // DEALERS
 
             dealers:[],
 
             search:"",
 
-            // MODAL
+            
 
             showModal:false,
 
@@ -35,7 +32,6 @@ createApp({
             phone:"",
             city:"",
 
-            // PAGINATION
 
             currentPage:1,
 
@@ -44,70 +40,6 @@ createApp({
         }
 
     },
-
-    // computed:{
-
-    //     // filteredDealers(){
-
-    //     //     return this.dealers.filter(dealer =>
-
-    //     //         dealer.dealer_name
-    //     //         .toLowerCase()
-    //     //         .includes(
-    //     //             this.search.toLowerCase()
-    //     //         )
-
-    //     //     )
-
-    //     // },
-    //     fetchDealers(){
-
-    //         axios.get(
-
-    //             "http://localhost/dealers-onbording/backend/api/dealers.php",
-
-    //             {
-    //                 params:{
-    //                     search:this.search
-    //                 }
-    //             }
-
-    //         )
-
-    //         .then(response => {
-
-    //             this.dealers = response.data;
-
-    //         })
-
-    //     },
-
-    //     totalPages(){
-
-    //         return Math.ceil(
-    //             this.filteredDealers.length
-    //             / this.perPage
-    //         )
-
-    //     },
-
-    //     paginatedDealers(){
-
-    //         let start =
-    //         (this.currentPage - 1)
-    //         * this.perPage;
-
-    //         let end =
-    //         start + this.perPage;
-
-    //         return this.filteredDealers.slice(
-    //             start,
-    //             end
-    //         )
-
-    //     }
-
-    // },
     computed:{
 
         totalPages(){
@@ -150,11 +82,6 @@ createApp({
 
     methods:{
 
-        /*
-        |--------------------------------------------------------------------------
-        | CAPTCHA GENERATOR
-        |--------------------------------------------------------------------------
-        */
 
         generateCaptcha(){
 
@@ -179,12 +106,6 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | LOGIN
-        |--------------------------------------------------------------------------
-        */
-
         login(){
 
             axios.post(
@@ -202,8 +123,6 @@ createApp({
             )
 
             .then(response => {
-
-                // GENERATE NEW CAPTCHA
                 this.generateCaptcha();
 
                 if(response.data.status){
@@ -224,43 +143,7 @@ createApp({
         logout(){
                 this.isLoggedIn=false;
                 this.captcha="";
-        },
-        // fetchDealers(){
-
-        //     axios.get(
-
-        //         "http://localhost/dealers-onbording/backend/api/dealers.php?t="
-
-        //         + new Date().getTime()
-
-        //     )
-
-        //     .then(response => {
-
-        //         console.log(response.data);
-
-        //         if(Array.isArray(response.data)){
-
-        //             this.dealers = response.data;
-
-        //         }else{
-
-        //             this.dealers = [];
-
-        //             console.log("Invalid Data");
-
-        //         }
-
-        //     })
-
-        //     .catch(error => {
-
-        //         console.log(error);
-
-        //     })
-
-        // },
-        fetchDealers(){
+        },        fetchDealers(){
 
             axios.get(
 
@@ -296,12 +179,6 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | OPEN ADD MODAL
-        |--------------------------------------------------------------------------
-        */
-
         openAddModal(){
 
             this.editMode = false;
@@ -315,11 +192,6 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | OPEN EDIT MODAL
-        |--------------------------------------------------------------------------
-        */
 
         openEditModal(dealer){
 
@@ -343,23 +215,12 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | CLOSE MODAL
-        |--------------------------------------------------------------------------
-        */
-
         closeModal(){
 
             this.showModal = false;
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | ADD DEALER
-        |--------------------------------------------------------------------------
-        */
 
         addDealer(){
 
@@ -386,11 +247,6 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | UPDATE DEALER
-        |--------------------------------------------------------------------------
-        */
 
         updateDealer(){
 
@@ -418,11 +274,6 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | DELETE DEALER
-        |--------------------------------------------------------------------------
-        */
 
         deleteDealer(id){
 
@@ -453,11 +304,6 @@ createApp({
 
         },
 
-        /*
-        |--------------------------------------------------------------------------
-        | PAGINATION
-        |--------------------------------------------------------------------------
-        */
 
         nextPage(){
 
@@ -482,11 +328,6 @@ createApp({
 
     },
 
-    /*
-    |--------------------------------------------------------------------------
-    | PAGE LOAD
-    |--------------------------------------------------------------------------
-    */
 
     mounted(){
 
